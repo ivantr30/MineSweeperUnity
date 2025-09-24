@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Threading;
 using UnityEngine;
 namespace Assets.Scripts
 {
@@ -7,9 +6,9 @@ namespace Assets.Scripts
     public class SettingsPanel : MonoBehaviour, IPanel
     {
         private string _closeAnimName = "SettingsPanelClose";
-        private float _closeAnimDuration = 0.8f;
+        private float _closeAnimDuration = 0.9f;
         private string _openAnimName = "SettingsPanelOpen";
-        private float _openAnimDuration = 0.8f;
+        private float _openAnimDuration = 0.9f;
         public bool CanHide { get; private set; }
         public void Open()
         {

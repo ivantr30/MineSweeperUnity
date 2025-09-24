@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using System.Threading;
 using UnityEngine;
 namespace Assets.Scripts
 {
@@ -9,9 +7,9 @@ namespace Assets.Scripts
     {
         // 0.95f is an aproximate value of animation duration - 1 / 60 * 55
         private string _closeAnimName = "PlayPanelClose";
-        private float _closeAnimDuration = 0.8f;
+        private float _closeAnimDuration = 0.9f;
         private string _openAnimName = "PlayPaneOpen";
-        private float _openAnimDuration = 0.8f;
+        private float _openAnimDuration = 0.9f;
         public bool CanHide { get; private set; }
         public void Open()
         {

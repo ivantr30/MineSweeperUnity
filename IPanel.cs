@@ -1,5 +1,4 @@
-﻿using System.Threading;
-namespace Assets.Scripts
+﻿namespace Assets.Scripts
 {
     public interface IPanel
     {
