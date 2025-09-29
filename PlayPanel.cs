@@ -10,9 +10,14 @@ namespace Assets.Scripts
         private float _closeAnimDuration = 0.9f;
         private string _openAnimName = "PlayPaneOpen";
         private float _openAnimDuration = 0.9f;
+        [SerializeField] private GameObject _fieldManagerObject;
+        private FieldManager _fieldManager;
         public bool CanHide { get; private set; }
+
         public void Open()
         {
+            _fieldManager = _fieldManagerObject.GetComponent<FieldManager>();
+            _fieldManager.GenerateLevel();
             gameObject.SetActive(true);
             StartCoroutine(PanelOpenAnim());
         }
