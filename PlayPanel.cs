@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 namespace Assets.Scripts
 {
@@ -8,7 +9,7 @@ namespace Assets.Scripts
         // 0.95f is an aproximate value of animation duration - 1 / 60 * 55
         private string _closeAnimName = "PlayPanelClose";
         private float _closeAnimDuration = 0.9f;
-        private string _openAnimName = "PlayPaneOpen";
+        private string _openAnimName = "PlayPanelOpen";
         private float _openAnimDuration = 0.9f;
         [SerializeField] private GameObject _fieldManagerObject;
         private FieldManager _fieldManager;
@@ -43,6 +44,7 @@ namespace Assets.Scripts
 
             gameObject.SetActive(false);
             CanHide = false;
+            _fieldManager.Exit();
         }
     }
 }

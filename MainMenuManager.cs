@@ -8,6 +8,7 @@ namespace Assets.Scripts
         [SerializeField] private GameObject _difficultyChoosePanel;
         [SerializeField] private GameObject _settingsPanel;
         [SerializeField] private GameObject _statisticsPanel;
+        private static GameObject CurrentPanel { get; set; }
         public void PlayGame()
         {
             OpenPanel(_playPanel);
@@ -30,10 +31,22 @@ namespace Assets.Scripts
         }
         private void OpenPanel(GameObject panel)
         {
-            BottomMenuManager.CurrentPanel = panel;
+            CurrentPanel = panel;
             IPanel iPanel = panel.GetComponent<IPanel>();
             iPanel.Open();
             if(iPanel.CanHide) _mainMenuPanel.SetActive(false);
+        }
+        public void ReturnToMenu()
+        {
+            _mainMenuPanel.SetActive(true);
+            try
+            {
+                CurrentPanel.GetComponent<IPanel>().Hide();
+            }
+            catch
+            {
+                CurrentPanel.SetActive(false);
+            }
         }
     }
 }
