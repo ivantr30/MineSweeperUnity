@@ -84,14 +84,14 @@ namespace Assets.Scripts
             gameObject?.SetActive(false);
             CanHide = false;
         }
-        private void ActivateBottomMenu()
+        public void ActivateBottomMenu()
         {
             for (int i = 0; i < _bottomMenu.GetComponentsInChildren<Button>().Length; i++)
             {
                 _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = true;
             }
         }
-        private void DeactivateBottomMenu()
+        public void DeactivateBottomMenu()
         {
             for (int i = 0; i < _bottomMenu.GetComponentsInChildren<Button>().Length; i++)
             {

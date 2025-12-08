@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 namespace Assets.Scripts
 {
     public class MainMenuManager : MonoBehaviour
@@ -71,7 +72,9 @@ namespace Assets.Scripts
                 ReturnToMenu();
                 return;
             }
-            _previousPanels.Peek().SetActive(true);
+            IPanel iPanel = _previousPanels.Peek().GetComponent<IPanel>();
+            iPanel.Open();
+            iPanel.Opened += OnPanelOpened;
             HideCurrentPanel();
             CurrentPanel = _previousPanels.Pop();
         }
