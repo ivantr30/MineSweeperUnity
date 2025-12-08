@@ -15,10 +15,7 @@ namespace Assets.Scripts
         [SerializeField] private Button _fieldCell;
         [SerializeField] private GameObject _fieldContent;
         private Difficulty _difficulty;
-        void Start()
-        {
-
-        }
+        private bool _generated = false;
         public void SetEasy()
         {
             _difficulty = Difficulty.easy;
@@ -37,30 +34,34 @@ namespace Assets.Scripts
         }
         public void GenerateLevel()
         {
+            if (_generated) return;
             int countOfCells = 0;
             GridLayoutGroup fieldGrouping = _fieldContent.GetComponent<GridLayoutGroup>();
             switch (_difficulty)
             {
                 case Difficulty.easy:
-                    fieldGrouping.childAlignment = TextAnchor.MiddleCenter;
-                    SetCellsCount(ref countOfCells, fieldGrouping, 10, new Vector2(100, 100));
+                    SetCellsCount(ref countOfCells, fieldGrouping, 5, new Vector2(100, 100));
+                    _fieldContent.GetComponent<ContentSizeFitter>().verticalFit =
+                        ContentSizeFitter.FitMode.Unconstrained;
+                    _fieldContent.GetComponent<RectTransform>().sizeDelta = new Vector2(500, 870);
                     break;
                 case Difficulty.medium:
-                    fieldGrouping.childAlignment = TextAnchor.UpperLeft;
-                    SetCellsCount(ref countOfCells, fieldGrouping, 30, new Vector2(75, 75));
+                    SetCellsCount(ref countOfCells, fieldGrouping, 8, new Vector2(75, 75));
+                    _fieldContent.GetComponent<ContentSizeFitter>().verticalFit =
+                        ContentSizeFitter.FitMode.Unconstrained;
+                    _fieldContent.GetComponent<RectTransform>().sizeDelta = new Vector2(500, 870);
                     break;
                 case Difficulty.hard:
-                    fieldGrouping.childAlignment = TextAnchor.UpperLeft;
-                    SetCellsCount(ref countOfCells, fieldGrouping, 50, new Vector2(60, 60));
+                    SetCellsCount(ref countOfCells, fieldGrouping, 10, new Vector2(60, 60));
                     break;
                 case Difficulty.none:
                     return;
                 default:
-                    fieldGrouping.childAlignment = TextAnchor.MiddleCenter;
-                    SetCellsCount(ref countOfCells, fieldGrouping, 10, new Vector2(100,100));
+                    SetCellsCount(ref countOfCells, fieldGrouping, 5, new Vector2(100,100));
                     break;
             }
             GenerateField(countOfCells);
+            _generated = true;
         }
         private void SetCellsCount(ref int countOfCells, GridLayoutGroup fieldGrouping,
                                    int value, Vector2 cellSize)
@@ -89,6 +90,7 @@ namespace Assets.Scripts
                     Destroy(_cellsMap[i, j].gameObject);
                 }
             }
+            _generated = false;
         }
     }
 }

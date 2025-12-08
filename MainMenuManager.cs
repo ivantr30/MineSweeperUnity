@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 namespace Assets.Scripts
 {
@@ -8,7 +9,16 @@ namespace Assets.Scripts
         [SerializeField] private GameObject _difficultyChoosePanel;
         [SerializeField] private GameObject _settingsPanel;
         [SerializeField] private GameObject _statisticsPanel;
+        [SerializeField] private GameObject _gameCanvas;
+
+        private Stack<GameObject> _previousPanels;
+
         private static GameObject CurrentPanel { get; set; }
+
+        private void Start()
+        {
+            _previousPanels = new Stack<GameObject>();
+        }
         public void PlayGame()
         {
             OpenPanel(_playPanel);
@@ -31,14 +41,42 @@ namespace Assets.Scripts
         }
         private void OpenPanel(GameObject panel)
         {
+            if (CurrentPanel != null) _previousPanels.Push(CurrentPanel);
             CurrentPanel = panel;
             IPanel iPanel = panel.GetComponent<IPanel>();
             iPanel.Open();
-            if(iPanel.CanHide) _mainMenuPanel.SetActive(false);
+            iPanel.Opened += OnPanelOpened;
+        }
+        public void OnPanelOpened()
+        {
+            _mainMenuPanel.SetActive(false);
+            CurrentPanel.GetComponent<IPanel>().Opened -= OnPanelOpened;
         }
         public void ReturnToMenu()
         {
             _mainMenuPanel.SetActive(true);
+            HideCurrentPanel();
+            for (int i = 0; i < _previousPanels.Count; i++)
+            {
+                GameObject panel = _previousPanels.Pop();
+                panel.SetActive(false);
+            }
+            CurrentPanel = null;
+            _previousPanels.Clear();
+        }
+        public void Return()
+        {
+            if (_previousPanels.Count == 0)
+            {
+                ReturnToMenu();
+                return;
+            }
+            _previousPanels.Peek().SetActive(true);
+            HideCurrentPanel();
+            CurrentPanel = _previousPanels.Pop();
+        }
+        private void HideCurrentPanel()
+        {
             try
             {
                 CurrentPanel.GetComponent<IPanel>().Hide();

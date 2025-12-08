@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,17 +9,29 @@ namespace Assets.Scripts
     [RequireComponent (typeof (Animator))]
     public class DifficultyChoosePanel : MonoBehaviour, IPanel
     {
-        private string _closeAnimName = "DifficultyChoosePanelClose";
+        private string _closeAnimName = "DifficultyChoosePanelCloseAnimation";
         private float _closeAnimDuration = 0.9f;
-        private string _openAnimName = "DifficultyChoosePanelOpen";
+        private string _openAnimName = "DifficultyChoosePanelOpenAnimation";
         private float _openAnimDuration = 0.9f;
+
+        [SerializeField] private GameObject _bottomMenu;
 
         private List<ButtonClickedEvent> _buttonClicked;
 
+        public event Action Opened;
+
         public bool CanHide { get; private set; }
+        private void Awake()
+        {
+            _buttonClicked = new List<ButtonClickedEvent>();
+            foreach (Button button in GetComponentsInChildren<Button>())
+            {
+                _buttonClicked.Add(button.onClick);
+                button.onClick = new ButtonClickedEvent();
+            }
+        }
         public void Open()
         {
-            if(_buttonClicked == null) _buttonClicked = new List<ButtonClickedEvent>();
             gameObject.SetActive(true);
             StartCoroutine(PanelOpenAnim());
         }
@@ -31,14 +44,14 @@ namespace Assets.Scripts
             yield return new WaitForSeconds(_openAnimDuration);
 
             CanHide = true;
+            Opened?.Invoke();
             PostInitialize();
+            ActivateBottomMenu();
         }
         private void PreInitialize()
         {
-            if (_buttonClicked.Count > 0) _buttonClicked.Clear();
-            foreach(Button button in GetComponentsInChildren<Button>())
+            foreach (Button button in GetComponentsInChildren<Button>())
             {
-                _buttonClicked.Add(button.onClick);
                 button.onClick = new ButtonClickedEvent();
             }
         }
@@ -48,8 +61,13 @@ namespace Assets.Scripts
             foreach (Button button in GetComponentsInChildren<Button>())
             {
                 button.onClick = _buttonClicked[i];
+                button.onClick.AddListener( () => OnDiffButtonClick(button) );
                 i++;
             }
+        }
+        private void OnDiffButtonClick(Button button)
+        {
+            button.onClick.RemoveAllListeners();
         }
         public void Hide()
         {
@@ -58,12 +76,27 @@ namespace Assets.Scripts
         private IEnumerator PanelCloseAnim()
         {
             if (!CanHide) yield break;
+            DeactivateBottomMenu();
             GetComponent<Animator>().Play(_closeAnimName);
 
             yield return new WaitForSeconds(_closeAnimDuration);
 
-            gameObject.SetActive(false);
+            gameObject?.SetActive(false);
             CanHide = false;
+        }
+        private void ActivateBottomMenu()
+        {
+            for (int i = 0; i < _bottomMenu.GetComponentsInChildren<Button>().Length; i++)
+            {
+                _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = true;
+            }
+        }
+        private void DeactivateBottomMenu()
+        {
+            for (int i = 0; i < _bottomMenu.GetComponentsInChildren<Button>().Length; i++)
+            {
+                _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = false;
+            }
         }
     }
 }
