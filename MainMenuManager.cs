@@ -60,6 +60,7 @@ namespace Assets.Scripts
             for (int i = 0; i < _previousPanels.Count; i++)
             {
                 GameObject panel = _previousPanels.Pop();
+                panel.GetComponent<IPanel>().Deactivate();
                 panel.SetActive(false);
             }
             CurrentPanel = null;

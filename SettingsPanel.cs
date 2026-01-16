@@ -62,5 +62,10 @@ namespace Assets.Scripts
                 _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = false;
             }
         }
+        public void Deactivate()
+        {
+            CanHide = false;
+            DeactivateBottomMenu();
+        }
     }
 }

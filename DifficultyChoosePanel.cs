@@ -75,7 +75,8 @@ namespace Assets.Scripts
         }
         private IEnumerator PanelCloseAnim()
         {
-            if (!CanHide) yield break;
+            if (!CanHide) yield break; 
+            PreInitialize();
             DeactivateBottomMenu();
             GetComponent<Animator>().Play(_closeAnimName);
 
@@ -97,6 +98,11 @@ namespace Assets.Scripts
             {
                 _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = false;
             }
+        }
+        public void Deactivate()
+        {
+            CanHide = false;
+            DeactivateBottomMenu();
         }
     }
 }

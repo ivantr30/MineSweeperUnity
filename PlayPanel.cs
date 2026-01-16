@@ -13,6 +13,7 @@ namespace Assets.Scripts
         private string _openAnimName = "PlayPanelOpenAnimation";
         private float _openAnimDuration = 0.9f;
         [SerializeField] private GameObject _fieldManagerObject;
+
         private FieldManager _fieldManager;
 
         [SerializeField] private GameObject _bottomMenu;
@@ -20,17 +21,20 @@ namespace Assets.Scripts
         public event Action Opened;
 
         public bool CanHide { get; private set; }
+        private void Awake()
+        {
+            _fieldManager = _fieldManagerObject.GetComponent<FieldManager>();
+        }
 
         public void Open()
         {
-            _fieldManager = _fieldManagerObject.GetComponent<FieldManager>();
-            _fieldManager.GenerateLevel();
             gameObject.SetActive(true);
             StartCoroutine(PanelOpenAnim());
         }
         private IEnumerator PanelOpenAnim()
         {
             if (CanHide) yield break;
+            _fieldManager.GenerateLevel();
             GetComponent<Animator>().Play(_openAnimName);
 
             yield return new WaitForSeconds(_openAnimDuration);
@@ -68,6 +72,13 @@ namespace Assets.Scripts
             {
                 _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = false;
             }
+        }
+
+        public void Deactivate()
+        {
+            CanHide = false;
+            DeactivateBottomMenu();
+            _fieldManager.Exit();
         }
     }
 }

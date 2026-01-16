@@ -13,6 +13,11 @@ namespace Assets.Scripts
         private float _openAnimDuration = 0.9f;
 
         [SerializeField] private GameObject _bottomMenu;
+        [SerializeField] private Text _cellsOpenedTotal;
+        [SerializeField] private Text _cellsOpenedSuccesfully;
+        [SerializeField] private Text _flagsPlaced;
+        [SerializeField] private Text _wins;
+        [SerializeField] private Text _defeats;
 
         public event Action Opened;
 
@@ -20,6 +25,11 @@ namespace Assets.Scripts
         public void Open()
         {
             gameObject.SetActive(true);
+            _cellsOpenedSuccesfully.text = PlayerPrefs.GetInt("cellsOpenedSuccesfully").ToString();
+            _cellsOpenedTotal.text = PlayerPrefs.GetInt("cellsOpenedTotal").ToString();
+            _flagsPlaced.text = PlayerPrefs.GetInt("flagsPlaced").ToString();
+            _wins.text = PlayerPrefs.GetInt("wins").ToString();
+            _defeats.text = PlayerPrefs.GetInt("defeats").ToString();
             StartCoroutine(PanelOpenAnim());
         }
         private IEnumerator PanelOpenAnim()
@@ -61,6 +71,11 @@ namespace Assets.Scripts
             {
                 _bottomMenu.GetComponentsInChildren<Button>()[i].interactable = false;
             }
+        }
+        public void Deactivate()
+        {
+            CanHide = false;
+            DeactivateBottomMenu();
         }
     }
 }
